@@ -11,6 +11,7 @@
         path.startsWith('/kitchen-remodeling') ? 'kitchen' :
         path.startsWith('/bathroom-remodeling') ? 'bathroom' : 'general';
     function track(name, parameters = {}) {
+        window.siteReplay?.event(name);
         if (!enabled || typeof window.gtag !== 'function') return;
         if (parameters.event_callback) {
             const callback = parameters.event_callback;
@@ -41,6 +42,7 @@
             if (phone || text) {
                 const name = phone ? 'click_to_call' : 'click_to_text';
                 track(name, {
+                    transport_type: 'beacon',
                     cta_location: (phone || text).closest('[data-cta-location]')?.dataset.ctaLocation || ((phone || text).closest('.mobile-cta') ? 'mobile-bar' :
                         (phone || text).closest('nav') ? 'navigation' : 'contact'
                     )

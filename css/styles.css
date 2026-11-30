@@ -11422,7 +11422,7 @@ section#contact .section-subheading { color: #dce0e3 !important; line-height: 1.
 header.masthead {
   color: #fff;
   background-color: #252821;
-  background-image: linear-gradient(90deg, rgba(15,22,19,.76), rgba(15,22,19,.48)), url("../assets/img/kitchen-wide-hero.jpg");
+  background-image: linear-gradient(90deg, rgba(15,22,19,.76), rgba(15,22,19,.48)), url("../assets/img/kitchen-wide-hero.webp");
   background-position: center, center 55%;
 }
 header.masthead .masthead-description { color: #f1f2ed; }
@@ -11431,7 +11431,7 @@ header.masthead .btn-primary { background: #ffc800; border-color: #ffc800; color
 header.masthead .btn-primary:hover { background: #e5b400; border-color: #e5b400; }
 header.masthead .hero-work-link { color: #fff; }
 @media (max-width: 575px) {
-  header.masthead { background-position: center, 60% center; background-image: linear-gradient(rgba(15,22,19,.67), rgba(15,22,19,.67)), url("../assets/img/kitchen-wide-hero.jpg"); }
+  header.masthead { background-position: center, 60% center; background-image: linear-gradient(rgba(15,22,19,.67), rgba(15,22,19,.67)), url("../assets/img/kitchen-wide-hero-mobile.webp"); }
 }
 
 /* Familiar five-star rating treatment, rendered without an icon dependency. */
@@ -11458,3 +11458,20 @@ header.masthead .hero-work-link { color: #fff; }
 .review-card .review-service { margin-bottom: .75rem; }
 .review-stars { display: flex; gap: 3px; color: #fbbc04; margin-bottom: 1.1rem; }
 .review-stars svg { display: block; flex-shrink: 0; }
+
+header.masthead .hero-contact-options { margin: 1rem auto 0; color: #fff; }
+header.masthead .hero-contact-options a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 575px) {
+  #mainNav .nav-estimate, #mainNav .nav-phone { padding-inline: .5rem; font-size: .75rem; }
+  header.masthead { padding-top: 7rem; }
+  header.masthead .masthead-subheading { display: none; }
+  header.masthead .masthead-description { margin-bottom: 1.25rem; }
+  header.masthead .hero-contact-options { margin-top: .6rem; }
+  header.masthead .masthead-heading { font-size: clamp(2.25rem, 10vw, 3.25rem); }
+}
+
+.home-project-proof { background: #f6f5f0; padding: 1rem 0; }
+.home-project-proof-inner { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.home-project-proof img { width: clamp(5rem, 17vw, 8rem); height: auto; aspect-ratio: 4 / 3; border-radius: .25rem; object-fit: cover; }
+.home-project-proof a { color: #463b1d; text-underline-offset: 3px; }
+.home-project-proof blockquote { margin: .3rem 0; }

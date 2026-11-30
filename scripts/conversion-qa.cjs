@@ -11,6 +11,14 @@ const adsLead = 'AW-16582460982/cr4VCNeZ2bMZELaMkeM9';
   const errors = [], results = [];
   async function context(touch=false) {
     const c=await browser.newContext({hasTouch:touch});
+    if(process.env.VAD_QA_ROOT) await c.route(new URL(base).origin+'/**', async route=>{
+      const path=require('node:path');
+      let file=decodeURIComponent(new URL(route.request().url()).pathname);
+      if(file.endsWith('/')) file+='index.html';
+      const resolved=path.resolve(process.env.VAD_QA_ROOT,'.'+file);
+      if(!resolved.startsWith(path.resolve(process.env.VAD_QA_ROOT)+path.sep)) return route.abort();
+      try { await route.fulfill({path:resolved}); } catch { await route.fulfill({status:404,body:'Not found'}); }
+    });
     await c.route(/googletagmanager|google-analytics|clarity\.ms/, r=>r.abort());
     // Unhandled backend calls must fail closed; a test never sends a real inquiry.
     await c.route(/lambda-url/,r=>r.abort());
